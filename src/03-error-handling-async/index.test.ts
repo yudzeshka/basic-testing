@@ -34,7 +34,6 @@ describe('throwCustomError', () => {
 
 describe('rejectCustomError', () => {
   test('should reject custom error', async () => {
-    const customError = async () => await rejectCustomError();
-    expect(customError).toThrow(MyAwesomeError);
+    await expect(rejectCustomError()).rejects.toBeInstanceOf(MyAwesomeError);
   });
 });
